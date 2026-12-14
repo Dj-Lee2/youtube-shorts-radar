@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>쇼츠 레이더 · 합성 표본 분석</title>
+<style>
+* {box-sizing:border-box}
+:root {--ink:#192825;--muted:#50635f;--accent:#116b58;--line:#d8e3df;--wash:#e1f4eb}
+body {margin:0; background:#f6f8f6; color:var(--ink); font:16px/1.55 system-ui,sans-serif; font-variant-numeric:tabular-nums; word-break:keep-all}
+main {max-width:1120px;margin:auto;padding:0 26px 52px}
+header,.line {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header {padding:22px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}
+header strong {font-size:18px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.mark {width:25px;height:25px;border:2px solid var(--accent);border-radius:50%;display:grid;place-items:center;position:relative}
+.mark:before {content:'';width:9px;height:9px;border-radius:50%;border:2px solid var(--accent)}
+.mark:after {content:'';height:2px;width:15px;background:var(--accent);position:absolute;left:50%;transform-origin:left;transform:rotate(-38deg)}
+h1,h2,p {margin:0} h1 {margin:32px 0 6px;font-size:clamp(26px,4vw,39px);line-height:1.3;letter-spacing:-.05em}
+h2 {font-size:18px;letter-spacing:-.035em} p {color:var(--muted)}
+.controls {display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:26px 0 20px}
+label {display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}
+button,select {font:inherit;color:inherit;cursor:pointer;background:white;border-radius:8px;min-height:44px}
+select,#reset {border:1px solid #7a8e87;padding:7px 14px;font-size:15px;color:var(--ink);font-weight:500}
+select {min-width:130px} #reset {margin-left:auto} button:hover {background:#eef5f1}
+:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+.grid {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:20px;align-items:start}
+section,aside {background:white;border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+section p,.line span,footer {font-size:14px;color:var(--muted)}
+section p {padding:6px 0 16px} #bars {display:grid;gap:3px}
+.bar {display:grid;grid-template-columns:29px 50px 1fr minmax(90px,auto);align-items:center;gap:8px;border:0;text-align:left;padding:8px 10px;width:100%;font-size:15px;overflow-wrap:anywhere}
+.bar span:first-child {color:var(--muted);font-size:13px}
+.bar strong {text-align:right;max-width:155px} .bar[aria-pressed=true] {background:var(--wash);color:var(--accent)}
+.track {height:12px;background:#edf2ef;border-radius:3px;position:relative}
+.track i {display:block;background:#7b9891;height:100%;border-radius:3px}
+[aria-pressed=true] i {background:var(--accent)} .track b {position:absolute;width:2px;top:-4px;bottom:-4px;background:var(--ink)}
+aside {position:sticky;top:16px;background:#183b34;color:white;border:0;padding:26px;overflow-wrap:anywhere}
+aside .line span,aside p,dt {color:#c2d9d2;font-size:14px} aside h2 {font-size:20px}
+#score {font-weight:700;color:#a2efca;font-size:clamp(32px,4vw,48px);margin:15px 0 0;letter-spacing:-.03em}
+#reason {min-height:44px} dl {margin:20px 0} dl div {display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid #406059} dd {font-weight:600;margin:0;text-align:right}
+#history {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+#history div {font-size:14px;display:grid;align-content:end;gap:5px} #history i {width:50%;background:#a2efca;margin:auto;border-radius:3px 3px 0 0} #history span {color:#c2d9d2;font-size:13px;border-top:1px solid #69837c;padding-top:6px}
+footer {margin-top:20px} [hidden] {display:none}
+@media(max-width:800px){.grid {grid-template-columns:1fr} aside {position:static;grid-row:1;padding:18px} #score {margin:4px 0} #reason {min-height:0} dl {margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:0 15px} dl div {display:block} dd {text-align:left} #history i {max-height:none} main {padding:0 16px 30px} .controls {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0} select,#reset {width:100%;min-width:0;padding:7px} h1 {margin-top:20px} section {padding:14px} .bar {grid-template-columns:18px 32px 1fr minmax(66px,auto);font-size:14px;gap:6px;padding:7px 4px} .bar strong {max-width:100px} header {padding:14px 0;font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong><span class="mark" aria-hidden="true"></span>쇼츠 레이더</strong><span>오프라인 분석 · 합성 데이터</span></header>
+<h1>평소보다 얼마나 더 봤을까?</h1>
+<p>채널별 중앙값을 1배로 놓고 비교합니다. 조회수 순으로 바꿔서 1위가 어떻게 달라지는지 살펴보세요.</p>
+<noscript>대화형 차트를 보려면 브라우저의 자바스크립트가 필요합니다.</noscript>
+<div class="controls">
+<label>합성 채널<select id="channel"><option value="">전체 채널</option></select></label>
+<label>정렬 지표<select id="metric"><option value="rel">평소 대비</option><option value="views">조회수</option><option value="gain">24시간 증가</option><option value="speed">시간당 증가</option></select></label>
+<label>평소 대비 조건<select id="limit"><option value="">조건 없음</option><option value="1">1배 이상</option><option value="2">2배 이상</option><option value="3">3배 이상</option></select></label>
+<button id="reset" type="button">초기화</button>
+</div>
+<div class="grid">
+<section aria-labelledby="title">
+<div class="line"><h2 id="title">영상 비교</h2><span id="count" role="status"></span></div>
+<p id="help"></p><div id="bars"></div>
+<p id="empty" hidden>조건에 맞는 영상이 없습니다. 평소 대비 조건을 낮추거나 초기화하세요.</p>
+</section>
+<aside aria-live="polite" aria-label="영상 상세" id="detail">
+<div class="line"><h2 id="clip"></h2><span id="sample"></span></div>
+<div id="score"></div><p id="reason"></p>
+<dl><div><dt>조회수</dt><dd id="views"></dd></div><div><dt>채널 중앙값</dt><dd id="median"></dd></div><div><dt>24시간 증가</dt><dd id="gain"></dd></div><div><dt>시간당 증가</dt><dd id="speed"></dd></div></dl>
+<p>시점별 누적 조회수</p><div id="history"></div>
+</aside>
+</div>
+<footer>각 행을 선택하면 상세 수치를 볼 수 있습니다. 채널별 현재 조회수가 5개 미만이거나 중앙값이 0이면 배수를 계산하지 않습니다. 대시(—)는 0이 아닌 미산출 값입니다.</footer>
+</main>
+<script type="application/json" id="snapshot">[{"channel": "A", "clip": "A06", "views": 8280, "median": 1800, "n": 7, "rel": 4.6, "gain": 3980, "speed": 196.66666666666666, "history": [4300, 7100, 8280]}, {"channel": "C", "clip": "C03", "views": 21600, "median": 5610, "n": 6, "rel": 3.85, "gain": 14380, "speed": 1666.6666666666667, "history": [7220, 11600, 21600]}, {"channel": "B", "clip": "B04", "views": 118800, "median": 36000, "n": 7, "rel": 3.3, "gain": 56800, "speed": 4516.666666666667, "history": [62000, 91700, 118800]}, {"channel": "A", "clip": "A07", "views": 3780, "median": 1800, "n": 7, "rel": 2.1, "gain": 1480, "speed": 96.66666666666667, "history": [2300, 3200, 3780]}, {"channel": "C", "clip": "C05", "views": 9720, "median": 5610, "n": 6, "rel": 1.733, "gain": 1520, "speed": 51.666666666666664, "history": [8200, 9410, 9720]}, {"channel": "B", "clip": "B01", "views": 42300, "median": 36000, "n": 7, "rel": 1.175, "gain": 5180, "speed": 133.33333333333334, "history": [37120, 41500, 42300]}, {"channel": "A", "clip": "A05", "views": 2110, "median": 1800, "n": 7, "rel": 1.172, "gain": 980, "speed": 26.666666666666668, "history": [1130, 1950, 2110]}, {"channel": "B", "clip": "B07", "views": 39600, "median": 36000, "n": 7, "rel": 1.1, "gain": 3350, "speed": 83.33333333333333, "history": [36250, 39100, 39600]}, {"channel": "C", "clip": "C02", "views": 5820, "median": 5610, "n": 6, "rel": 1.037, "gain": 700, "speed": 28.333333333333332, "history": [5120, 5650, 5820]}, {"channel": "A", "clip": "A04", "views": 1800, "median": 1800, "n": 7, "rel": 1.0, "gain": 850, "speed": 66.66666666666667, "history": [950, 1400, 1800]}, {"channel": "B", "clip": "B03", "views": 36000, "median": 36000, "n": 7, "rel": 1.0, "gain": 4400, "speed": 123.33333333333333, "history": [31600, 35260, 36000]}, {"channel": "A", "clip": "A03", "views": 1780, "median": 1800, "n": 7, "rel": 0.989, "gain": 190, "speed": 11.666666666666666, "history": [1590, 1710, 1780]}, {"channel": "C", "clip": "C01", "views": 5400, "median": 5610, "n": 6, "rel": 0.963, "gain": 1100, "speed": 73.33333333333333, "history": [4300, 4960, 5400]}, {"channel": "B", "clip": "B06", "views": 33400, "median": 36000, "n": 7, "rel": 0.928, "gain": 3290, "speed": 116.66666666666667, "history": [30110, 32700, 33400]}, {"channel": "A", "clip": "A02", "views": 1600, "median": 1800, "n": 7, "rel": 0.889, "gain": 168, "speed": 8.333333333333334, "history": [1432, 1550, 1600]}, {"channel": "C", "clip": "C04", "views": 4680, "median": 5610, "n": 6, "rel": 0.834, "gain": 780, "speed": 71.66666666666667, "history": [3900, 4250, 4680]}, {"channel": "B", "clip": "B02", "views": 28500, "median": 36000, "n": 7, "rel": 0.792, "gain": 8200, "speed": 183.33333333333334, "history": [20300, 27400, 28500]}, {"channel": "A", "clip": "A01", "views": 1260, "median": 1800, "n": 7, "rel": 0.7, "gain": 300, "speed": 10.833333333333334, "history": [960, 1195, 1260]}, {"channel": "C", "clip": "C06", "views": 3810, "median": 5610, "n": 6, "rel": 0.679, "gain": 840, "speed": 58.333333333333336, "history": [2970, 3460, 3810]}, {"channel": "B", "clip": "B05", "views": 22000, "median": 36000, "n": 7, "rel": 0.611, "gain": 1900, "speed": 76.66666666666667, "history": [20100, 21540, 22000]}, {"channel": "C", "clip": "C07", "views": null, "median": 5610, "n": 6, "rel": null, "gain": null, "speed": null, "history": [2630, null, null]}, {"channel": "D", "clip": "D01", "views": 424, "median": 646, "n": 4, "rel": null, "gain": 164, "speed": 4.166666666666667, "history": [260, 399, 424]}, {"channel": "D", "clip": "D02", "views": 580, "median": 646, "n": 4, "rel": null, "gain": 262, "speed": 14.666666666666666, "history": [318, 492, 580]}, {"channel": "D", "clip": "D03", "views": 6320, "median": 646, "n": 4, "rel": null, "gain": 5430, "speed": 436.6666666666667, "history": [890, 3700, 6320]}, {"channel": "D", "clip": "D04", "views": 712, "median": 646, "n": 4, "rel": null, "gain": null, "speed": null, "history": [null, null, 712]}]</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId('snapshot').textContent);
+const channel = byId('channel'), metric = byId('metric'), limit = byId('limit');
+for (const code of [...new Set(data.map(r => r.channel))].sort()) {
+  channel.add(new Option('채널 ' + code, code));
+}
+function node(tag, text = '') {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  return element;
+}
+function format(value, key) {
+  if (value === null) return '—';
+  const digits = key === 'rel' ? 3 : key === 'speed' ? 1 : 0;
+  return value.toLocaleString('ko-KR', {maximumFractionDigits:digits}) + (key === 'rel' ? '배' : '');
+}
+function selectRow(row, button, reveal) {
+  for (const item of byId('bars').children) item.setAttribute('aria-pressed', String(item === button));
+  byId('clip').textContent = '영상 ' + row.clip;
+  byId('sample').textContent = `채널 ${row.channel} · 유효 ${row.n}개`;
+  byId('score').textContent = format(row.rel, 'rel');
+  byId('reason').textContent = row.views === null ? '현재 조회수가 없습니다.' :
+    row.n < 5 ? '현재 조회수가 있는 영상이 5개 미만입니다.' :
+    !row.median ? '중앙값이 0입니다.' : `${format(row.views)}회 ÷ 중앙값 ${format(row.median)}회`;
+  for (const key of ['views','median','gain','speed']) byId(key).textContent = format(row[key], key);
+  const history = byId('history');
+  history.replaceChildren();
+  const peak = Math.max(1, ...row.history);
+  row.history.forEach((value, i) => {
+    const block = node('div'), bar = node('i');
+    bar.style.height = 58 * (value ?? 0) / peak + 'px';
+    block.append(node('b', format(value)), bar, node('span', ['24시간 전','6시간 전','현재'][i]));
+    history.append(block);
+  });
+  if (reveal) byId('detail').scrollIntoView({block:'nearest'});
+}
+function draw() {
+  const key = metric.value;
+  const rows = data.filter(r => (!channel.value || r.channel === channel.value) &&
+    (!limit.value || (r.rel !== null && r.rel >= Number(limit.value))));
+  rows.sort((a,b) => (b[key] ?? -1) - (a[key] ?? -1) || a.clip.localeCompare(b.clip));
+  const missing = rows.filter(row => row[key] === null).length;
+  const peak = Math.max(1, ...rows.map(r => r[key]));
+  byId('title').textContent = metric.selectedOptions[0].text + ' 순위';
+  byId('count').textContent = `영상 ${rows.length}개 · 미산출 ${missing}개`;
+  byId('help').textContent = key === 'rel' ? '세로선은 각 채널의 중앙값(1배)입니다.' : '막대 길이는 현재 목록의 최댓값을 기준으로 합니다. 단위: ' + (key === 'speed' ? '회/시간' : '회');
+  byId('empty').hidden = rows.length !== 0;
+  byId('detail').hidden = !rows.length;
+  const bars = byId('bars');
+  bars.replaceChildren();
+  rows.forEach((row, i) => {
+    const button = node('button'), track = node('span'), fill = node('i');
+    button.type = 'button'; button.className = 'bar';
+    const value = row[key];
+    const label = format(value,key);
+    button.setAttribute('aria-label', `${row.clip} ${metric.selectedOptions[0].text} ${value === null ? '미산출' : label}`);
+    track.className = 'track';
+    if (value !== null) {
+      fill.style.width = 100 * value / peak + '%';
+      track.append(fill);
+      if (key === 'rel') {
+        const mark = node('b'); mark.style.left = 100 / peak + '%'; track.append(mark);
+      }
+    }
+    button.append(node('span',value === null ? '—' : i + 1),node('b',row.clip),track,node('strong',label));
+    button.addEventListener('click', () => selectRow(row, button, true));
+    bars.append(button);
+  });
+  if (rows.length) selectRow(rows[0],bars.firstChild,false);
+}
+for (const control of [channel,metric,limit]) control.addEventListener('change',draw);
+byId('reset').addEventListener('click', () => {
+  channel.value = limit.value = ''; metric.value = 'rel'; draw();
+});
+draw();
+</script>
+</body>
+</html>
