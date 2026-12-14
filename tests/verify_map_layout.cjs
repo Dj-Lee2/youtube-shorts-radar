@@ -1,0 +1,9 @@
+// Dense graph acceptance: actual API data, optionally a captured production response for local preview.
+const fs=require('fs'),{chromium}=require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
+const base=process.argv[2],out=process.argv[3];fs.mkdirSync(out,{recursive:true});
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});const ctx=await browser.newContext({httpCredentials:process.env.RADAR_BROWSER_AUTH_FILE?JSON.parse(fs.readFileSync(process.env.RADAR_BROWSER_AUTH_FILE)):undefined});const p=await ctx.newPage();const results=[];
+if(process.env.RADAR_MAP_FIXTURE)await p.route('**/api/material-map?*',r=>r.fulfill({json:JSON.parse(fs.readFileSync(process.env.RADAR_MAP_FIXTURE))}));
+try{for(const width of [1440,1280,1024,768,390,320])for(const theme of ['light','dark']){await p.setViewportSize({width,height:1120});await p.goto(base+'/map');await p.waitForSelector('.material-node');await p.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);await p.waitForTimeout(200);
+const layout=await p.locator('.material-node circle').evaluateAll(es=>{const b=es.map(e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2,r:r.width/2}});let gap=1000;for(let i=0;i<b.length;i++)for(let k=i+1;k<b.length;k++)gap=Math.min(gap,Math.hypot(b[i].x-b[k].x,b[i].y-b[k].y)-b[i].r-b[k].r);return{gap,n:b.length,overflow:document.documentElement.scrollWidth>innerWidth}});
+results.push({width,theme,...layout,ok:layout.gap>=20&&!layout.overflow});console.log(JSON.stringify(results.at(-1)));if(width===1440||width===390)await p.screenshot({path:out+`/map-${width}-${theme}.png`});}
+}finally{fs.writeFileSync(out+'/results.json',JSON.stringify({fixture:!!process.env.RADAR_MAP_FIXTURE,results},null,2));await browser.close();process.exitCode=results.some(r=>!r.ok)?1:0;}})();

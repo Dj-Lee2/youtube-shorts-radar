@@ -1,0 +1,4 @@
+Official unmodified YouTube API branding assets. Downloaded 2026-11-15.
+Source: https://developers.google.com/youtube/terms/branding-guidelines
+Files: https://developers.google.com/static/youtube/images/developed-with-youtube-sentence-case-{light,dark}.png
+Use per YouTube branding guidelines; not a service endorsement.

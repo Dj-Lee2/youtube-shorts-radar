@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>떡상레이더 · 영상 탐색</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/theme-init.js"></script>
+<link rel="stylesheet" href="/policy.css?v=20261115-restore">
+<script src="/policy-app.js?v=20261115-restore" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<a class="skip-link" href="#view">결과로 건너뛰기</a>
+<div class="app" id="app">
+  <aside class="side" id="side">
+    <a class="brand" href="/" data-route>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><path d="M16 16 L26 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="22.5" cy="11" r="2.4" fill="var(--accent)"/></svg>
+      <span>떡상레이더<small class="brand-sub">쇼츠 리서치 워크스페이스</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="/" data-route data-nav="brief"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10.8 12 4.5l8 6.3V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><span>오늘의 브리핑</span></a>
+
+      <div class="nav-label">쇼츠 찾기</div>
+      <a href="/hot" data-route data-nav="hot"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.5c3.7 0 6.2-2.5 6.2-6 0-3.3-2.2-5.3-3.8-7.5-.5 1.7-1.4 2.7-2.5 3.2.2-2.8-1-5.4-3.3-7 .2 2.9-1.3 4.6-2.7 6.4-1.3 1.6-2.1 3.2-2.1 4.9 0 3.5 2.5 6 6.2 6Z"/></svg><span>떡상 쇼츠</span><em id="nav-hot"></em></a>
+      <a href="/rising" data-route data-nav="rising"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m3.5 17 6-6 4 4 7-7.5M15 7.5h5.5V13"/></svg><span>지금 도는 중</span></a>
+      <a href="/fresh" data-route data-nav="fresh"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>갓 올라온 쇼츠</span><em id="nav-fresh"></em></a>
+      <a href="/small" data-route data-nav="small"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V7M7 11.5 12 6.5l5 5M6 19.5h12"/></svg><span>작은 채널 대박</span><em id="nav-small"></em></a>
+      <a href="/all" data-route data-nav="all"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>전체 쇼츠</span><em id="nav-all"></em></a>
+
+      <div class="nav-label">채널·트렌드</div>
+      <a href="/discover" data-route data-nav="discover"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 18h16M5 14l4-5 5 3 5-7"/><path d="M15 5h4v4"/></svg><span>소재 흐름</span><em class="paused-mark">일부 중지</em></a>
+      <a href="/similar" data-route data-nav="similar"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="11" height="13" rx="2"/><path d="M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-3"/></svg><span>비슷한 소재 찾기</span><em class="paused-mark">일부 중지</em></a>
+      <a href="/overseas" data-route data-nav="overseas"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg><span>해외 선점</span></a>
+      <a href="/channels" data-route data-nav="channels"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 20v-8M12 20V5M18.5 20v-5.5"/></svg><span>떡상 채널</span></a>
+      <a href="/tags" data-route data-nav="tags"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 4 8 20M16 4l-1.5 16M4.5 9h15.5M4 15h15.5"/></svg><span>뜨는 해시태그</span></a>
+      <a href="/keywords" data-route data-nav="keywords"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg><span>뜨는 키워드</span><em class="paused-mark">일부 중지</em></a>
+
+      <div class="nav-label">다른 플랫폼</div>
+      <a href="/reels" data-route data-nav="reels"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 6.5h.01"/></svg><span>인스타 릴스</span></a>
+      <a href="/tiktok" data-route data-nav="tiktok"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4v12a4 4 0 1 1-4-4M14 4c1 3 3 5 6 5"/></svg><span>틱톡</span></a>
+
+      <div class="nav-label">소재별 직접 검색 <button type="button" class="nav-more" id="nav-more" aria-controls="nav-topics" aria-expanded="false">모두 보기</button></div>
+      <div id="nav-topics" class="nav-topics"></div>
+
+      <div class="nav-label">내 작업실</div>
+      <a href="/explore" data-route data-nav="explore"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v11H4zM4 7V4h7l2 3"/></svg><span>나의 탐색</span><em id="nav-explore"></em></a>
+      <a href="/scripts" data-route data-nav="scripts"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8L14 3.5Z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h4"/></svg><span>대본 모음</span><em id="nav-scripts"></em><em class="paused-mark">일부 중지</em></a>
+      <a href="/saved" data-route data-nav="saved"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.3l-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z"/></svg><span>참고함</span><em id="nav-saved"></em></a>
+      <a href="/watch" data-route data-nav="watch"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z"/></svg><span>찜한 채널</span><em id="nav-watch"></em></a>
+
+      <div class="nav-label">관리</div>
+      <a href="/status" data-route data-nav="status"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 12h4l2.5-6 4 12 2.5-6h4"/></svg><span>수집 현황</span></a>
+    </nav>
+    <div class="side-foot" id="side-foot"><a href="/data" data-route>내 데이터·연결 관리</a><br>개인 리서치 워크스페이스</div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="top">
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="메뉴" aria-controls="side" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="top-title">
+        <h1 id="page-title" tabindex="-1">떡상 쇼츠</h1>
+      </div>
+      <form class="search" id="search-form" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="q" type="search" name="q" aria-label="쇼츠 검색" placeholder="제목·채널·해시태그 검색" autocomplete="off" enterkeyhint="search">
+      </form>
+      <div class="top-actions">
+        <button type="button" class="tool-btn" id="refresh-btn" title="최신 서빙 데이터 다시 불러오기">새로고침</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false" title="화면 테마 바꾸기">차콜 모드</button>
+      </div>
+    </header>
+    <div class="status-strip" id="status-strip" role="status"><span class="status-main">이용 동의 후 수집 자료를 표시합니다.</span></div>
+    <p class="page-desc" id="page-desc"></p>
+
+    <div id="view" aria-live="polite"></div><footer><a href="/terms" data-route>이용약관</a><a href="/privacy" data-route>개인정보처리방침</a><a href="/data" data-route>데이터·문의</a><a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube 이용약관</a><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a><span>떡상레이더는 YouTube의 공식 서비스가 아닙니다.</span></footer>
+</main><div class="scrim" id="scrim"></div></div>
+<dialog id="note-dialog" aria-labelledby="note-title"><form id="note-form"><div class="dialog-head"><h2 id="note-title">링크·메모</h2><button type="button" data-close aria-label="메모 창 닫기">닫기</button></div><label for="note">내 메모</label><textarea id="note" rows="6" maxlength="2000" placeholder="이 영상에서 참고할 점을 적어 주세요"></textarea><p class="muted" id="note-location"></p><div class="actions"><button class="primary" type="submit">저장</button><button type="button" id="remove-note">저장 삭제</button></div><p id="note-error" role="alert"></p></form></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript><p>화면을 이용하려면 JavaScript가 필요합니다. 개인정보·데이터 문의: <a href="mailto:contact@example.com">contact@example.com</a>. YouTube 이용약관은 https://www.youtube.com/t/terms, Google 개인정보처리방침은 https://policies.google.com/privacy 에서 확인해 주세요.</p></noscript>
+</body></html>

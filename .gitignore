@@ -1,0 +1,16 @@
+data/
+deploy/local.env
+__pycache__/
+*.pyc
+logs/
+
+# 운영 비밀·자료
+.env
+.env.*
+*.sqlite*
+*.db
+logs/
+*.private
+/private/
+node_modules/
+.venv/
